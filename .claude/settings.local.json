@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(SSH_USER=xliu /home/xliu/work/2_play/claude_test/scripts/deploy_all.sh -H 10.78.98.90 --gpu-only)",
+      "Bash(ssh:*)",
+      "Bash(SSH_USER=xliu /home/xliu/work/2_play/claude_test/scripts/install_nvidia_gpu_exporter.sh)",
+      "Bash(curl -s http://10.78.97.83:9100/metrics)",
+      "Bash(curl:*)",
+      "Bash(scp -o StrictHostKeyChecking=no /tmp/nvidia_gpu_exporter.py xliu@10.78.97.83:/tmp/)",
+      "Read(//tmp/**)",
+      "Bash(wget -q https://github.com/prometheus/prometheus/releases/download/v3.1.0/prometheus-3.1.0.linux-amd64.tar.gz)",
+      "Bash(tar -xzf prometheus-3.1.0.linux-amd64.tar.gz)",
+      "Bash(sudo cp:*)",
+      "Bash(sudo chmod:*)",
+      "Bash(sudo mkdir:*)",
+      "Bash(sudo useradd:*)",
+      "Bash(sudo chown:*)",
+      "Bash(sudo tee:*)",
+      "Bash(/dev/null:*)",
+      "Bash(python3 -m json.tool)",
+      "Bash(scp -o StrictHostKeyChecking=no /tmp/nvidia_gpu_exporter.py xliu@10.78.98.90:/tmp/)"
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+# Prometheus 配置文件
+# 用途: 监控 LLM 分布式推理的机器资源
+
+global:
+  # 数据拉取间隔 (10秒，适合实时监控)
+  scrape_interval: 10s
+  # 规则评估间隔
+  evaluation_interval: 10s
+
+scrape_configs:
+  # node_exporter - 系统指标
+  - job_name: 'node'
+    file_sd_configs:
+      - files: ['/etc/prometheus/targets/node_targets.yml']
+        refresh_interval: 30s
+    relabel_configs:
+      # 将地址映射为instance标签
+      - source_labels: [__address__]
+        target_label: instance
+      # 从地址中提取主机名
+      - source_labels: [__address__]
+        regex: '([^:]+).*'
+        target_label: host
+
+  # nvidia_gpu_exporter - GPU 指标
+  - job_name: 'nvidia_gpu'
+    file_sd_configs:
+      - files: ['/etc/prometheus/targets/nvidia_gpu_targets.yml']
+        refresh_interval: 30s
+    relabel_configs:
+      # 将地址映射为instance标签
+      - source_labels: [__address__]
+        target_label: instance
+      # 从地址中提取主机名
+      - source_labels: [__address__]
+        regex: '([^:]+).*'
+        target_label: host

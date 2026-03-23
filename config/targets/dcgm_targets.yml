@@ -1,0 +1,9 @@
+# dcgm-exporter 目标列表
+# 由 deploy_all.sh 自动生成
+
+- labels:
+    job: dcgm
+  targets:
+    # 示例:
+    # - "gpu-server-01:9400"
+    # - "gpu-server-02:9400"
